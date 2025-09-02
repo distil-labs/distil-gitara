@@ -10,8 +10,7 @@ DEFAULT_QUESTION = (
 class DistilLabsLLM(object):
     def __init__(self, model_name: str, port: int = 11434):
         self.model_name = model_name
-        self.client = OpenAI(
-            base_url=f"http://127.0.0.1:{port}/v1")
+        self.client = OpenAI(base_url=f"http://127.0.0.1:{port}/v1")
 
     def get_prompt(
         self,
@@ -471,7 +470,6 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=11434, required=False)
     args = parser.parse_args()
 
-    client = DistilLabsLLM(model_name=args.model,
-                           api_key=args.api_key, port=args.port)
+    client = DistilLabsLLM(model_name=args.model, api_key=args.api_key, port=args.port)
 
     print(client.invoke(args.question))

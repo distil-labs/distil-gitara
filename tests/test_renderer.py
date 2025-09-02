@@ -2,24 +2,20 @@ from gitara.renderer import render_git_command
 
 
 def test_git_status():
-    assert render_git_command(
-        {"name": "git_status", "arguments": {}}) == "git status"
+    assert render_git_command({"name": "git_status", "arguments": {}}) == "git status"
 
     assert (
-        render_git_command(
-            {"name": "git_status", "arguments": {"verbose": False}})
+        render_git_command({"name": "git_status", "arguments": {"verbose": False}})
         == "git status"
     )
 
     assert (
-        render_git_command(
-            {"name": "git_status", "arguments": {"verbose": True}})
+        render_git_command({"name": "git_status", "arguments": {"verbose": True}})
         == "git status --verbose"
     )
 
     assert (
-        render_git_command(
-            {"name": "git_status", "arguments": {"ignored": True}})
+        render_git_command({"name": "git_status", "arguments": {"ignored": True}})
         == "git status --ignored"
     )
 
@@ -32,8 +28,7 @@ def test_git_status():
 
 
 def test_git_add():
-    assert render_git_command(
-        {"name": "git_add", "arguments": {}}) == "git add ."
+    assert render_git_command({"name": "git_add", "arguments": {}}) == "git add ."
 
     assert (
         render_git_command({"name": "git_add", "arguments": {"files": []}})
@@ -46,15 +41,13 @@ def test_git_add():
     )
 
     assert (
-        render_git_command(
-            {"name": "git_add", "arguments": {"files": ["file.txt"]}})
+        render_git_command({"name": "git_add", "arguments": {"files": ["file.txt"]}})
         == "git add file.txt"
     )
 
     assert (
         render_git_command(
-            {"name": "git_add", "arguments": {
-                "files": ["file1.txt", "file2.txt"]}}
+            {"name": "git_add", "arguments": {"files": ["file1.txt", "file2.txt"]}}
         )
         == "git add file1.txt file2.txt"
     )
@@ -67,22 +60,19 @@ def test_git_commit():
     )
 
     assert (
-        render_git_command(
-            {"name": "git_commit", "arguments": {"message": "test"}})
+        render_git_command({"name": "git_commit", "arguments": {"message": "test"}})
         == 'git commit -m "test"'
     )
 
     assert (
         render_git_command(
-            {"name": "git_commit", "arguments": {
-                "message": "test", "amend": False}}
+            {"name": "git_commit", "arguments": {"message": "test", "amend": False}}
         )
         == 'git commit -m "test"'
     )
 
     assert (
-        render_git_command(
-            {"name": "git_commit", "arguments": {"amend": True}})
+        render_git_command({"name": "git_commit", "arguments": {"amend": True}})
         == "git commit --amend"
     )
 
@@ -95,18 +85,15 @@ def test_git_commit():
 
 
 def test_git_push():
-    assert render_git_command(
-        {"name": "git_push", "arguments": {}}) == "git push"
+    assert render_git_command({"name": "git_push", "arguments": {}}) == "git push"
 
     assert (
-        render_git_command(
-            {"name": "git_push", "arguments": {"remote": "some_origin"}})
+        render_git_command({"name": "git_push", "arguments": {"remote": "some_origin"}})
         == "git push some_origin"
     )
 
     assert (
-        render_git_command(
-            {"name": "git_push", "arguments": {"branch": "branch_name"}})
+        render_git_command({"name": "git_push", "arguments": {"branch": "branch_name"}})
         == "git push origin branch_name"
     )
 
@@ -116,8 +103,7 @@ def test_git_push():
     )
 
     assert (
-        render_git_command(
-            {"name": "git_push", "arguments": {"set_upstream": True}})
+        render_git_command({"name": "git_push", "arguments": {"set_upstream": True}})
         == "git push --set-upstream"
     )
 
@@ -138,18 +124,15 @@ def test_git_push():
 
 
 def test_git_pull():
-    assert render_git_command(
-        {"name": "git_pull", "arguments": {}}) == "git pull"
+    assert render_git_command({"name": "git_pull", "arguments": {}}) == "git pull"
 
     assert (
-        render_git_command(
-            {"name": "git_pull", "arguments": {"remote": "origin"}})
+        render_git_command({"name": "git_pull", "arguments": {"remote": "origin"}})
         == "git pull origin"
     )
 
     assert (
-        render_git_command(
-            {"name": "git_pull", "arguments": {"branch": "main"}})
+        render_git_command({"name": "git_pull", "arguments": {"branch": "main"}})
         == "git pull origin main"
     )
 
@@ -169,8 +152,7 @@ def test_git_pull():
     )
 
     assert (
-        render_git_command(
-            {"name": "git_pull", "arguments": {"rebase": False}})
+        render_git_command({"name": "git_pull", "arguments": {"rebase": False}})
         == "git pull"
     )
 
@@ -190,12 +172,10 @@ def test_git_pull():
 
 
 def test_git_branch():
-    assert render_git_command(
-        {"name": "git_branch", "arguments": {}}) == "git branch"
+    assert render_git_command({"name": "git_branch", "arguments": {}}) == "git branch"
 
     assert (
-        render_git_command(
-            {"name": "git_branch", "arguments": {"action": "list"}})
+        render_git_command({"name": "git_branch", "arguments": {"action": "list"}})
         == "git branch"
     )
 
@@ -253,34 +233,29 @@ def test_git_branch():
 
 
 def test_git_switch():
-    assert render_git_command(
-        {"name": "git_switch", "arguments": {}}) == "git switch"
+    assert render_git_command({"name": "git_switch", "arguments": {}}) == "git switch"
 
     assert (
-        render_git_command(
-            {"name": "git_switch", "arguments": {"branch": "main"}})
+        render_git_command({"name": "git_switch", "arguments": {"branch": "main"}})
         == "git switch main"
     )
 
     assert (
         render_git_command(
-            {"name": "git_switch", "arguments": {
-                "branch": "feature", "create": True}}
+            {"name": "git_switch", "arguments": {"branch": "feature", "create": True}}
         )
         == "git switch -c feature"
     )
 
     assert (
         render_git_command(
-            {"name": "git_switch", "arguments": {
-                "branch": "feature", "create": False}}
+            {"name": "git_switch", "arguments": {"branch": "feature", "create": False}}
         )
         == "git switch feature"
     )
 
     assert (
-        render_git_command(
-            {"name": "git_switch", "arguments": {"detach": True}})
+        render_git_command({"name": "git_switch", "arguments": {"detach": True}})
         == "git switch --detach"
     )
 
@@ -302,15 +277,13 @@ def test_git_restore():
 
     assert (
         render_git_command(
-            {"name": "git_restore", "arguments": {
-                "files": ["file1.txt", "file2.txt"]}}
+            {"name": "git_restore", "arguments": {"files": ["file1.txt", "file2.txt"]}}
         )
         == "git restore file1.txt file2.txt"
     )
 
     assert (
-        render_git_command(
-            {"name": "git_restore", "arguments": {"files": ["."]}})
+        render_git_command({"name": "git_restore", "arguments": {"files": ["."]}})
         == "git restore ."
     )
 
@@ -381,14 +354,12 @@ def test_git_restore():
 
 def test_git_merge():
     assert (
-        render_git_command(
-            {"name": "git_merge", "arguments": {"branch": "feature"}})
+        render_git_command({"name": "git_merge", "arguments": {"branch": "feature"}})
         == "git merge feature"
     )
 
     assert (
-        render_git_command(
-            {"name": "git_merge", "arguments": {"branch": "develop"}})
+        render_git_command({"name": "git_merge", "arguments": {"branch": "develop"}})
         == "git merge develop"
     )
 
@@ -401,24 +372,21 @@ def test_git_merge():
 
     assert (
         render_git_command(
-            {"name": "git_merge", "arguments": {
-                "branch": "feature", "no_ff": False}}
+            {"name": "git_merge", "arguments": {"branch": "feature", "no_ff": False}}
         )
         == "git merge feature"
     )
 
     assert (
         render_git_command(
-            {"name": "git_merge", "arguments": {
-                "branch": "feature", "ff_only": True}}
+            {"name": "git_merge", "arguments": {"branch": "feature", "ff_only": True}}
         )
         == "git merge feature --ff-only"
     )
 
     assert (
         render_git_command(
-            {"name": "git_merge", "arguments": {
-                "branch": "feature", "ff_only": False}}
+            {"name": "git_merge", "arguments": {"branch": "feature", "ff_only": False}}
         )
         == "git merge feature"
     )
@@ -476,8 +444,7 @@ def test_git_merge():
 
 def test_git_stash():
     assert (
-        render_git_command(
-            {"name": "git_stash", "arguments": {"action": "save"}})
+        render_git_command({"name": "git_stash", "arguments": {"action": "save"}})
         == "git stash save"
     )
 
@@ -526,8 +493,7 @@ def test_git_stash():
     )
 
     assert (
-        render_git_command(
-            {"name": "git_stash", "arguments": {"action": "pop"}})
+        render_git_command({"name": "git_stash", "arguments": {"action": "pop"}})
         == "git stash pop"
     )
 
@@ -552,8 +518,7 @@ def test_git_stash():
     )
 
     assert (
-        render_git_command(
-            {"name": "git_stash", "arguments": {"action": "apply"}})
+        render_git_command({"name": "git_stash", "arguments": {"action": "apply"}})
         == "git stash apply"
     )
 
@@ -568,14 +533,12 @@ def test_git_stash():
     )
 
     assert (
-        render_git_command(
-            {"name": "git_stash", "arguments": {"action": "list"}})
+        render_git_command({"name": "git_stash", "arguments": {"action": "list"}})
         == "git stash list"
     )
 
     assert (
-        render_git_command(
-            {"name": "git_stash", "arguments": {"action": "drop"}})
+        render_git_command({"name": "git_stash", "arguments": {"action": "drop"}})
         == "git stash drop"
     )
 
@@ -590,22 +553,19 @@ def test_git_stash():
     )
 
     assert (
-        render_git_command(
-            {"name": "git_stash", "arguments": {"action": "clear"}})
+        render_git_command({"name": "git_stash", "arguments": {"action": "clear"}})
         == "git stash clear"
     )
 
 
 def test_git_rebase():
     assert (
-        render_git_command(
-            {"name": "git_rebase", "arguments": {"target": "main"}})
+        render_git_command({"name": "git_rebase", "arguments": {"target": "main"}})
         == "git rebase main"
     )
 
     assert (
-        render_git_command(
-            {"name": "git_rebase", "arguments": {"target": "develop"}})
+        render_git_command({"name": "git_rebase", "arguments": {"target": "develop"}})
         == "git rebase develop"
     )
 
@@ -617,33 +577,28 @@ def test_git_rebase():
     )
 
     assert (
-        render_git_command(
-            {"name": "git_rebase", "arguments": {"continue": True}})
+        render_git_command({"name": "git_rebase", "arguments": {"continue": True}})
         == "git rebase --continue"
     )
 
     assert (
-        render_git_command(
-            {"name": "git_rebase", "arguments": {"abort": True}})
+        render_git_command({"name": "git_rebase", "arguments": {"abort": True}})
         == "git rebase --abort"
     )
 
     assert (
-        render_git_command(
-            {"name": "git_rebase", "arguments": {"continue": False}})
+        render_git_command({"name": "git_rebase", "arguments": {"continue": False}})
+        == "git rebase"
+    )
+
+    assert (
+        render_git_command({"name": "git_rebase", "arguments": {"abort": False}})
         == "git rebase"
     )
 
     assert (
         render_git_command(
-            {"name": "git_rebase", "arguments": {"abort": False}})
-        == "git rebase"
-    )
-
-    assert (
-        render_git_command(
-            {"name": "git_rebase", "arguments": {
-                "target": "main", "continue": True}}
+            {"name": "git_rebase", "arguments": {"target": "main", "continue": True}}
         )
         == "git rebase --continue"
     )
@@ -658,20 +613,17 @@ def test_git_rebase():
 
 def test_git_reset():
     assert (
-        render_git_command(
-            {"name": "git_reset", "arguments": {"mode": "soft"}})
+        render_git_command({"name": "git_reset", "arguments": {"mode": "soft"}})
         == "git reset --soft"
     )
 
     assert (
-        render_git_command(
-            {"name": "git_reset", "arguments": {"mode": "mixed"}})
+        render_git_command({"name": "git_reset", "arguments": {"mode": "mixed"}})
         == "git reset --mixed"
     )
 
     assert (
-        render_git_command(
-            {"name": "git_reset", "arguments": {"mode": "hard"}})
+        render_git_command({"name": "git_reset", "arguments": {"mode": "hard"}})
         == "git reset --hard"
     )
 
@@ -691,8 +643,7 @@ def test_git_reset():
 
     assert (
         render_git_command(
-            {"name": "git_reset", "arguments": {
-                "mode": "mixed", "target": "HEAD~2"}}
+            {"name": "git_reset", "arguments": {"mode": "mixed", "target": "HEAD~2"}}
         )
         == "git reset --mixed HEAD~2"
     )
@@ -716,8 +667,7 @@ def test_git_reset():
 
 
 def test_git_log():
-    assert render_git_command(
-        {"name": "git_log", "arguments": {}}) == "git log"
+    assert render_git_command({"name": "git_log", "arguments": {}}) == "git log"
 
     assert (
         render_git_command({"name": "git_log", "arguments": {"ref": "main"}})
@@ -725,8 +675,7 @@ def test_git_log():
     )
 
     assert (
-        render_git_command(
-            {"name": "git_log", "arguments": {"ref": "origin/develop"}})
+        render_git_command({"name": "git_log", "arguments": {"ref": "origin/develop"}})
         == "git log origin/develop"
     )
 
@@ -746,8 +695,7 @@ def test_git_log():
     )
 
     assert (
-        render_git_command(
-            {"name": "git_log", "arguments": {"oneline": False}})
+        render_git_command({"name": "git_log", "arguments": {"oneline": False}})
         == "git log"
     )
 

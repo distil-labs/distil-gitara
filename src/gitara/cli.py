@@ -52,9 +52,7 @@ def main():
                 print(f"# Tool call: {response}")
             print(f"{render_git_command(tool_call)}")
             return
-        print(
-            f"Error: Could not parse tool call from '{response}'", file=sys.stderr
-        )
+        print(f"Error: Could not parse tool call from '{response}'", file=sys.stderr)
         sys.exit(1)
 
     except Exception as e:
