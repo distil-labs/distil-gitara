@@ -5,7 +5,7 @@ import sys
 from gitara.model_client import DistilLabsLLM
 from gitara.renderer import render_git_command
 
-MODEL = "git_tc"
+MODEL = "hf.co/maciejgryka-dl/gitara_gguf"
 PORT = 11434
 
 
