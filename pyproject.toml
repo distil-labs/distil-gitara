@@ -1,0 +1,18 @@
+[project]
+name = "gitara"
+version = "0.1.0"
+description = "Git Assistant - Convert natural language to git commands"
+readme = "README.md"
+authors = [{ name = "Maciej Gryka", email = "maciej@distillabs.ai" }]
+requires-python = ">=3.11"
+dependencies = ["openai>=1.102.0"]
+
+[project.scripts]
+gitara = "gitara.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.8.13,<0.9.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest>=8.4.1"]
