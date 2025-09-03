@@ -2,13 +2,14 @@ import argparse
 
 from openai import OpenAI
 
+
 DEFAULT_QUESTION = (
-    """First time pushing this new branch to establish tracking with upstream."""
+    "First time pushing this new branch to establish tracking with upstream."
 )
 
 
-class DistilLabsLLM(object):
-    def __init__(self, model_name: str, port: int = 11434):
+class DistilLabsLLM:
+    def __init__(self, model_name: str, port: int = 11434) -> None:
         self.model_name = model_name
         self.client = OpenAI(base_url=f"http://127.0.0.1:{port}/v1")
 
@@ -470,6 +471,6 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=11434, required=False)
     args = parser.parse_args()
 
-    client = DistilLabsLLM(model_name=args.model, api_key=args.api_key, port=args.port)
+    client = DistilLabsLLM(model_name=args.model, port=args.port)
 
     print(client.invoke(args.question))
