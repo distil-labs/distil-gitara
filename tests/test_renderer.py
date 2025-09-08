@@ -231,6 +231,11 @@ def test_git_branch():
         == "git branch -d feature"
     )
 
+    assert (
+        render_git_command({"name": "git_branch", "arguments": {"action": "delete"}})
+        == "# Error: branch name is required"
+    )
+
 
 def test_git_switch():
     assert render_git_command({"name": "git_switch", "arguments": {}}) == "git switch"
@@ -557,6 +562,42 @@ def test_git_stash():
         == "git stash clear"
     )
 
+    assert (
+        render_git_command({"name": "git_stash", "arguments": {"action": "show"}})
+        == "git stash show"
+    )
+
+    assert (
+        render_git_command(
+            {"name": "git_stash", "arguments": {"action": "show", "patch": True}}
+        )
+        == "git stash show --patch"
+    )
+
+    assert (
+        render_git_command(
+            {
+                "name": "git_stash",
+                "arguments": {"action": "show", "stash_ref": "stash@{2}"},
+            }
+        )
+        == "git stash show stash@{2}"
+    )
+
+    assert (
+        render_git_command(
+            {
+                "name": "git_stash",
+                "arguments": {
+                    "action": "show",
+                    "stash_ref": "stash@{1}",
+                    "patch": True,
+                },
+            }
+        )
+        == "git stash show --patch stash@{1}"
+    )
+
 
 def test_git_rebase():
     assert (
@@ -663,6 +704,11 @@ def test_git_reset():
             }
         )
         == "git reset --hard origin/main"
+    )
+
+    assert (
+        render_git_command({"name": "git_reset", "arguments": {}})
+        == "# Error: mode is required"
     )
 
 

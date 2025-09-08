@@ -44,15 +44,14 @@ def main():
 
     try:
         client = DistilLabsLLM(model_name=MODEL, port=PORT)
-        response = client.invoke(args.query)
-        tool_call = parse_tool_call(response)
+        tool_call = client.invoke(args.query)
 
         if tool_call:
             if args.show_json:
-                print(f"# Tool call: {response}")
+                print(f"# Tool call: {tool_call}")
             print(f"{render_git_command(tool_call)}")
             return
-        print(f"Error: Could not parse tool call from '{response}'", file=sys.stderr)
+        print(f"Error: Could not parse tool call from '{tool_call}'", file=sys.stderr)
         sys.exit(1)
 
     except Exception as e:

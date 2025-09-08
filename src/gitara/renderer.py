@@ -111,6 +111,11 @@ def render_git_command(tool_call: dict) -> str:
                 case "pop" | "apply" | "drop":
                     if stash_ref := args.get("stash_ref"):
                         cmd.append(stash_ref)
+                case "show":
+                    if args.get("patch"):
+                        cmd.append("--patch")
+                    if stash_ref := args.get("stash_ref"):
+                        cmd.append(stash_ref)
         case "git_rebase":
             cmd.append("rebase")
             if args.get("continue"):
@@ -123,6 +128,8 @@ def render_git_command(tool_call: dict) -> str:
             cmd.append("reset")
             if mode := args.get("mode"):
                 cmd.append(f"--{mode}")
+            else:
+                return "# Error: mode is required"
             if target := args.get("target"):
                 cmd.append(target)
         case "git_log":
