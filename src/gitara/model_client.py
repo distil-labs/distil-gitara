@@ -2,7 +2,7 @@ import argparse
 import logging
 import json
 
-from openai import OpenAI
+from openai import OpenAI, ChatCompletion
 
 
 DEFAULT_QUESTION = (
@@ -402,7 +402,7 @@ TOOLS = [
 class DistilLabsLLM:
     def __init__(self, model_name: str, port: int = 11434) -> None:
         self.model_name = model_name
-        self.client = OpenAI(base_url=f"http://127.0.0.1:{port}/v1")
+        self.client = OpenAI(base_url=f"http://127.0.0.1:{port}/v1", api_key="EMPTY")
 
     def get_prompt(
         self,
@@ -459,25 +459,59 @@ Generate only the solution, do not generate anything else.
             },
         ]
 
+    def is_valid_response(self, response: ChatCompletion) -> bool:
+        tool_calls = response.choices[0].message.tool_calls
+        return tool_calls is not None and len(tool_calls) == 1
+
     def invoke(self, question: str) -> dict:
-        chat_response = self.client.chat.completions.create(
-            model=self.model_name,
-            messages=self.get_prompt(question),
-            temperature=0.0,
-            tools=TOOLS,
-            tool_choice="required",
-        )
-        message = chat_response.choices[0].message
-        try:
-            [tool_call] = message.tool_calls
-            tool_call_dict = {
-                "name": tool_call.function.name,
-                "arguments": json.loads(tool_call.function.arguments),
-            }
-            return tool_call_dict
-        except Exception as e:
-            logging.error(f"Single tool calNo tool calls found in LM response: {message}")
-            raise RuntimeError from e
+        messages = self.get_prompt(question)
+        got_valid_response = False
+        rounds_left = 3
+
+        while not got_valid_response:
+            chat_response = self.client.chat.completions.create(
+                model=self.model_name,
+                messages=messages,
+                temperature=0.0,
+                tools=TOOLS,
+                tool_choice="required",
+            )
+            if got_valid_response := self.is_valid_response(chat_response):
+                message = chat_response.choices[0].message
+                try:
+                    [tool_call] = message.tool_calls
+                    tool_call_dict = {
+                        "name": tool_call.function.name,
+                        "arguments": json.loads(tool_call.function.arguments),
+                    }
+                    return tool_call_dict
+                except Exception as e:
+                    logging.error(
+                        f"Single tool call found in LM response: {chat_response}"
+                    )
+                    raise RuntimeError from e
+            else:
+                if rounds_left > 0:
+                    rounds_left -= 1
+                    assistant_message = dict(
+                        (k, v)
+                        for k, v in chat_response.choices[0]
+                        .message.model_dump()
+                        .items()
+                        if k in ["role", "content", "tool_calls"]
+                    )
+                    messages.extend(
+                        [
+                            assistant_message,
+                            {
+                                "role": "system",
+                                "content": 'The response returned was invalid, need the following format: {"name": "function_name", "parameters": {"arg1": "value1"}}. Try again!',
+                            },
+                        ]
+                    )
+                else:
+                    logging.error("Maximum number of rounds exceeded")
+                    raise ValueError("Can't get a valid response")
 
 
 if __name__ == "__main__":
