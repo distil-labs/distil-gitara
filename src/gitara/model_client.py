@@ -441,16 +441,14 @@ When solving a real task, generate only the answer, do not generate anything els
 
 
 <example>
-<context>Context 1</context>
-<question>Input 1</question>
-<answer>{{"name": "get_weather", "parameters": {{"location": "NYC"}}}}</answer>
+<question>apply stash@{{5}}</question>
+<answer>{{"name": "git_stash", "parameters": {{"action": "apply", "stash_ref": "stash@{{5}}"}}}}</answer>
 </example>
 
 
 <example>
-<context>Context 2</context>
-<question>Input 2</question>
-<answer>{{"name": "get_weather", "parameters": {{"location": "LA"}}}}</answer>
+<question>commit fix: typos</question>
+<answer>{{"name": "git_commit", "parameters": {{"message": "fix: typos"}}}}</answer>
 </example>
 Now for the real task, solve the task in question block.
 Generate only the solution, do not generate anything else.
@@ -465,53 +463,24 @@ Generate only the solution, do not generate anything else.
 
     def invoke(self, question: str) -> dict:
         messages = self.get_prompt(question)
-        got_valid_response = False
-        rounds_left = 3
-
-        while not got_valid_response:
-            chat_response = self.client.chat.completions.create(
-                model=self.model_name,
-                messages=messages,
-                temperature=0.0,
-                tools=TOOLS,
-                tool_choice="required",
-            )
-            if got_valid_response := self.is_valid_response(chat_response):
-                message = chat_response.choices[0].message
-                try:
-                    [tool_call] = message.tool_calls
-                    tool_call_dict = {
-                        "name": tool_call.function.name,
-                        "arguments": json.loads(tool_call.function.arguments),
-                    }
-                    return tool_call_dict
-                except Exception as e:
-                    logging.error(
-                        f"Single tool call found in LM response: {chat_response}"
-                    )
-                    raise RuntimeError from e
-            else:
-                if rounds_left > 0:
-                    rounds_left -= 1
-                    assistant_message = dict(
-                        (k, v)
-                        for k, v in chat_response.choices[0]
-                        .message.model_dump()
-                        .items()
-                        if k in ["role", "content", "tool_calls"]
-                    )
-                    messages.extend(
-                        [
-                            assistant_message,
-                            {
-                                "role": "system",
-                                "content": 'The response returned was invalid, need the following format: {"name": "function_name", "parameters": {"arg1": "value1"}}. Try again!',
-                            },
-                        ]
-                    )
-                else:
-                    logging.error("Maximum number of rounds exceeded")
-                    raise ValueError("Can't get a valid response")
+        chat_response = self.client.chat.completions.create(
+            model=self.model_name,
+            messages=messages,
+            temperature=0.0,
+            tools=TOOLS,
+            tool_choice="required",
+        )
+        message = chat_response.choices[0].message
+        try:
+            [tool_call] = message.tool_calls
+            tool_call_dict = {
+                "name": tool_call.function.name,
+                "arguments": json.loads(tool_call.function.arguments),
+            }
+            return tool_call_dict
+        except Exception as e:
+            logging.error(f"Single tool call not found in LM response: {chat_response}")
+            raise RuntimeError from e
 
 
 if __name__ == "__main__":
