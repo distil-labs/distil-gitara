@@ -4,7 +4,7 @@
 
 This project demonstrates how to use a fine-tuned Small Language Model to convert natural language into git commands.
 
-It is a wrapper around our fine-tuned Small Language Model available on 🤗 Hugging Face [gitara_gguf](hf.co/maciejgryka-dl/gitara_gguf). It's based on [Llama 3.2 3B](https://huggingface.co/meta-llama/Llama-3.2-3B) and fine-tuned using the [distil labs](https://www.distillabs.ai/) platform to generate git commands as tool calls. Check out [our blog](https://www.distillabs.ai/blog) for more details.
+It is a wrapper around our fine-tuned Small Language Model available on 🤗 Hugging Face [gitara_gguf](https://hf.co/distil-labs/Llama-3_2-gitara-3B). It's based on [Llama 3.2 3B](https://huggingface.co/meta-llama/Llama-3.2-3B) and fine-tuned using the [distil labs](https://www.distillabs.ai/) platform to generate git commands as tool calls. Check out [our blog](https://www.distillabs.ai/blog) for more details.
 
 
 **It will not execute any git commands!** Instead, it will just print them out for you:
@@ -19,9 +19,9 @@ git add README.md
 1. First, make sure you have prerequisites installed:
   - Ollama [https://ollama.com/download](https://ollama.com/download)
   - `uv` [https://docs.astral.sh/uv/getting-started/installation/](https://docs.astral.sh/uv/getting-started/installation/)
-2. Pull [the fine-tuned model](https://huggingface.co/maciejgryka-dl/gitara_gguf) from 🤗 Hugging Face:
+2. Pull [the fine-tuned model](https://huggingface.co/distil-labs/Llama-3_2-gitara-3B) from 🤗 Hugging Face:
    ```bash
-   ollama pull hf.co/maciejgryka-dl/gitara_gguf
+   ollama pull hf.co/distil-labs/Llama-3_2-gitara-3B
    ```
 3. Check out this project
    ```bash
