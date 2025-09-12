@@ -5,9 +5,7 @@ import json
 from openai import OpenAI, ChatCompletion
 
 
-DEFAULT_QUESTION = (
-    "First time pushing this new branch to establish tracking with upstream."
-)
+DEFAULT_QUESTION = "First time pushing this new branch to establish tracking with upstream."
 
 TOOLS = [
     {
@@ -485,9 +483,7 @@ Generate only the solution, do not generate anything else.
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--question", type=str, default=DEFAULT_QUESTION, required=False
-    )
+    parser.add_argument("--question", type=str, default=DEFAULT_QUESTION, required=False)
     parser.add_argument("--api-key", type=str, default="EMPTY", required=False)
     parser.add_argument("--model", type=str, default="git_tc", required=False)
     parser.add_argument("--port", type=int, default=11434, required=False)

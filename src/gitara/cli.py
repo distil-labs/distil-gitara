@@ -44,9 +44,7 @@ def main(query, show_json):
                 click.secho(f"# Tool call: {tool_call}", fg="cyan", err=True)
             click.echo(render_git_command(tool_call))
             return
-        click.secho(
-            f"Error: Could not parse tool call from '{tool_call}'", fg="red", err=True
-        )
+        click.secho(f"Error: Could not parse tool call from '{tool_call}'", fg="red", err=True)
         sys.exit(1)
 
     except Exception as e:
