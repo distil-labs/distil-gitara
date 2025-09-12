@@ -1,23 +1,36 @@
-# gitara: use a fine-tuned Small Language Model to convert natural language to git commands
+# gitara: an SLM converting your requests to git commands
 
-![gitara](gitara.jpg)
+![gitara](gitara.png)
 
-This project demonstrates how to use a fine-tuned Small Language Model to convert natural language into git commands. It won't actually run any git commands for you, but it will show you the command to run, which should do what you want:
+This project demonstrates how to use a fine-tuned Small Language Model to convert natural language into git commands.
+
+**It will not execute any git commands!** Instead, it will just print them out for you:
 
 ```bash
 > gitara "how do I stage README.md for commit"
 git add README.md
 ```
 
-To use this, you need to make our [fine-tuned model](https://huggingface.co/maciejgryka-dl/gitara_gguf) available locally using [Ollama](https://ollama.readthedocs.io/en/quickstart/):
+## Installation
 
-```bash
-ollama pull hf.co/maciejgryka-dl/gitara_gguf
-```
+1. First, make sure you have prerequisites installed:
+  - Ollama [https://ollama.com/download](https://ollama.com/download)
+  - `uv` [https://docs.astral.sh/uv/getting-started/installation/](https://docs.astral.sh/uv/getting-started/installation/)
+2. Pull [the fine-tuned model](https://huggingface.co/maciejgryka-dl/gitara_gguf) from 🤗 Hugging Face:
+   ```bash
+   ollama pull hf.co/maciejgryka-dl/gitara_gguf
+   ```
+3. Check out this project and install it locally
+   ```bash
+   git clone git@github.com:distil-labs/gitara.git
+   cd gitara
+   uv pip install -e .
+   ```
+4. Finally, run:
+   ```bash
+   > uv run gitara "create and check out a new branch feat-1"
+   git switch -c feat-1
+   ```
 
-Then, install this project locally `uv pip install -e .` and run like
-
-```bash
-> gitara "create and check out a new branch feat-1"                                                                                               (main)
-git switch -c feat-1
-```
+## Details
+...
