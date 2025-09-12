@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Git Assistant - Convert natural language to git commands"
 readme = "README.md"
 authors = [{ name = "Maciej Gryka", email = "maciej@distillabs.ai" }]
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 dependencies = [
     "click>=8.2.1",
     "openai>=1.102.0",
