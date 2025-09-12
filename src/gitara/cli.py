@@ -1,6 +1,7 @@
-import argparse
 import json
 import sys
+
+import click
 
 from gitara.model_client import DistilLabsLLM
 from gitara.renderer import render_git_command
@@ -29,33 +30,25 @@ def parse_tool_call(response: str) -> dict | None:
         return None
 
 
-def main():
-    parser = argparse.ArgumentParser(
-        description="Git Assistant - Convert natural language to git commands"
-    )
-    parser.add_argument(
-        "query", type=str, help="Natural language query about git operation"
-    )
-    parser.add_argument(
-        "--show-json", action="store_true", help="Also show tool call JSON"
-    )
-
-    args = parser.parse_args()
-
+@click.command()
+@click.argument("query", type=str)
+@click.option("--show-json", is_flag=True, help="Also show tool call JSON")
+def main(query, show_json):
+    """Git Assistant - Convert natural language to git commands"""
     try:
         client = DistilLabsLLM(model_name=MODEL, port=PORT)
-        tool_call = client.invoke(args.query)
+        tool_call = client.invoke(query)
 
         if tool_call:
-            if args.show_json:
-                print(f"# Tool call: {tool_call}")
-            print(f"{render_git_command(tool_call)}")
+            if show_json:
+                click.secho(f"# Tool call: {tool_call}", fg="cyan", err=True)
+            click.echo(render_git_command(tool_call))
             return
-        print(f"Error: Could not parse tool call from '{tool_call}'", file=sys.stderr)
+        click.secho(f"Error: Could not parse tool call from '{tool_call}'", fg="red", err=True)
         sys.exit(1)
 
     except Exception as e:
-        print(f"Error: {e}", file=sys.stderr)
+        click.secho(f"Error: {e}", fg="red", err=True)
         sys.exit(1)
 
 
