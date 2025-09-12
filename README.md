@@ -33,4 +33,4 @@ git add README.md
    ```
 
 ## Details
-...
+This repo builds a wrapper around our fine-tuned Small Language Model available on 🤗 Hugging Face. The model is a version of [Llama 3.2 3B](https://huggingface.co/meta-llama/Llama-3.2-3B), fine-tuned using the [distil labs](https://www.distillabs.ai/) platform to generate git commands as tool calls. Check out [our blog](https://www.distillabs.ai/blog) for more details.
