@@ -4,7 +4,7 @@
 
 This project demonstrates how to use a fine-tuned Small Language Model to convert natural language into git commands.
 
-It is a wrapper around our fine-tuned Small Language Model available on 🤗 Hugging Face [gitara_gguf](https://hf.co/distil-labs/Llama-3_2-gitara-3B). It's based on [Llama 3.2 3B](https://huggingface.co/meta-llama/Llama-3.2-3B) and fine-tuned using the [distil labs](https://www.distillabs.ai/) platform to generate git commands as tool calls. Check out [our blog](https://www.distillabs.ai/blog) for more details.
+It is a wrapper around our fine-tuned Small Language Model [available on 🤗 Hugging Face](https://hf.co/distil-labs/Llama-3_2-gitara-3B). It's based on [Llama 3.2 3B](https://huggingface.co/meta-llama/Llama-3.2-3B) and fine-tuned using the [distil labs](https://www.distillabs.ai/) platform to generate git commands as tool calls. Check out [our blog](https://www.distillabs.ai/blog) for more details.
 
 
 **It will not execute any git commands!** Instead, it will just print them out for you:
@@ -48,7 +48,7 @@ git add README.md
 > uv run gitara "pull latest changes from main while rebasing"
 git pull origin main --rebase
 
-> gitara "push to remote named fork on branch test-fixes"
+> uv run gitara "push to remote named fork on branch test-fixes"
 git push fork test-fixes
 
 > uv run gitara "I forgot to write a good commit message, can I update the last message?"

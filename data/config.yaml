@@ -1,0 +1,6 @@
+base:
+  task: tool-calling-closed-book
+  student_model_name: Llama-3.2-3B-Instruct
+  teacher_model_name: Llama-3.3-70B-Instruct
+synthgen:
+  generation_target: 10000
