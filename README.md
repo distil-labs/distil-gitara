@@ -261,7 +261,23 @@ Yes! Visit [distillabs.ai](https://www.distillabs.ai/) to discuss custom solutio
 
 ## Links
 
-- [Distil Labs Blog Post](https://www.distillabs.ai/blog/gitara)
-- [Distil Labs Website](https://www.distillabs.ai/)
-- [Join our Slack community](https://join.slack.com/t/distil-labs-community/shared_invite/zt-36zqj87le-i3quWUn2bjErRq22xoE58g)
-- [Follow us on LinkedIn](https://www.linkedin.com/company/distil-labs/)
+<p align="center">
+  <a href="https://www.distillabs.ai/?utm_source=github&utm_medium=referral&utm_campaign=distil-gitara">
+    <img src="https://github.com/distil-labs/badges/blob/main/badge-distillabs-home.svg?raw=true" alt="Distil Labs Homepage" />
+  </a>
+  <a href="https://github.com/distil-labs">
+    <img src="https://github.com/distil-labs/badges/blob/main/badge-github.svg?raw=true" alt="GitHub" />
+  </a>
+  <a href="https://huggingface.co/distil-labs">
+    <img src="https://github.com/distil-labs/badges/blob/main/badge-huggingface.svg?raw=true" alt="Hugging Face" />
+  </a>
+  <a href="https://www.linkedin.com/company/distil-labs/">
+    <img src="https://github.com/distil-labs/badges/blob/main/badge-linkedin.svg?raw=true" alt="LinkedIn" />
+  </a>
+  <a href="https://distil-labs-community.slack.com/join/shared_invite/zt-36zqj87le-i3quWUn2bjErRq22xoE58g">
+    <img src="https://github.com/distil-labs/badges/blob/main/badge-slack.svg?raw=true" alt="Slack" />
+  </a>
+  <a href="https://x.com/distil_labs">
+    <img src="https://github.com/distil-labs/badges/blob/main/badge-twitter.svg?raw=true" alt="Twitter" />
+  </a>
+</p>
