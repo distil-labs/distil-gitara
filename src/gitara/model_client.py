@@ -2,7 +2,8 @@ import argparse
 import logging
 import json
 
-from openai import OpenAI, ChatCompletion
+from openai import OpenAI
+from openai.types.chat import ChatCompletion
 
 
 DEFAULT_QUESTION = "First time pushing this new branch to establish tracking with upstream."
