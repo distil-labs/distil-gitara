@@ -6,8 +6,8 @@ readme = "README.md"
 authors = [{ name = "Maciej Gryka", email = "maciej@distillabs.ai" }]
 requires-python = ">=3.13"
 dependencies = [
-    "click>=8.2.1",
-    "openai>=1.102.0",
+    "click>=8.3.1",
+    "openai>=2.14.0",
 ]
 
 [project.scripts]
@@ -20,9 +20,9 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "mypy>=1.17.1",
-    "pre-commit>=4.3.0",
-    "pytest>=8.4.1",
-    "ruff>=0.13.0",
+    "pre-commit>=4.5.1",
+    "pytest>=9.0.2",
+    "ruff>=0.14.10",
 ]
 
 [tool.ruff]
